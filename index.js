@@ -6,18 +6,18 @@
  * @returns {boolean} whether the wizard can cast the spell
  */
 function canCastSpell(isSpellPrepared, hasScroll) {
-  // TODO
+  return isSpellPrepared || hasScroll;
 }
 
 /**
  * A creature is hidden from an observer if it is actively hiding
  * or if the observer is not aware of it.
- * @param {boolean} hiding - whether the creature is actively hiding
- * @param {boolean} aware - whether the observer is aware of the creature
+ * @param {boolean} isHiding - whether the creature is actively hiding
+ * @param {boolean} isAware - whether the observer is aware of the creature
  * @returns {boolean} whether the creature is hidden from the observer
  */
-function isHidden(hiding, aware) {
-  // TODO
+function isHidden(isHiding, isAware) {
+  return isHiding || !isAware;
 }
 
 /**
@@ -28,7 +28,7 @@ function isHidden(hiding, aware) {
  * @returns {boolean} whether the strike hits
  */
 function doesStrikeHit(attack, ac) {
-  // TODO
+  return attack >= ac
 }
 
 /**
@@ -39,7 +39,7 @@ function doesStrikeHit(attack, ac) {
  * @returns {boolean} whether the strike is a critical hit
  */
 function doesStrikeCrit(attack, ac) {
-  // TODO
+  return attack >= ac;
 }
 
 /**
@@ -47,12 +47,16 @@ function doesStrikeCrit(attack, ac) {
  * but its total HP cannot exceed its maximum HP.
  * @param {number} maxHp - maximum hit points
  * @param {number} currentHp - current hit points
- * @param {number} healAmount - amount to heal
+ * @param {number} heal - amount to heal
  * @returns {number} total hit points after healing
  */
-function heal(maxHp, currentHp, healAmount) {
-  // TODO
-}
+function heal(maxHp, currentHp, heal) {
+  if (currentHp + heal > maxHp) {
+    return maxHp;
+  } else {
+    return currentHp + heal;
+  }
+  }
 
 /**
  * When a character uses a skill they have proficiency in,
@@ -71,7 +75,18 @@ function heal(maxHp, currentHp, healAmount) {
  * @returns {number} the character's proficiency bonus
  */
 function getProficiencyBonus(level, rank) {
-  // TODO
+
+  if (rank === 'untrained') {
+    return 0;
+  } else if (rank === 'trained') {
+    return level + 2;
+  } else if (rank === 'expert') {
+    return level + 4;
+  } else if (rank === 'master') {
+    return level + 6;
+  } else if (rank === 'legendary') {
+    return level + 8;
+  }
 }
 
 /**
@@ -80,12 +95,18 @@ function getProficiencyBonus(level, rank) {
  * unless the creature is actively taking cover, in which case it gets
  * a +4 bonus to its AC.
  * A creature that is not behind an obstacle gets no bonus to its AC.
- * @param {boolean} behindObstacle - whether the creature is behind an obstacle
- * @param {boolean} takingCover - whether the creature is actively taking cover
+ * @param {boolean} isBehindObstacle - whether the creature is behind an obstacle
+ * @param {boolean} isTakingCover - whether the creature is actively taking cover
  * @returns {number} the cover bonus to AC
  */
-function getCoverBonus(behindObstacle, takingCover) {
-  // TODO
+function getCoverBonus(isBehindObstacle, isTakingCover) {
+  if (isBehindObstacle === false) {
+    return 0;
+  } else if (isTakingCover === true) {
+    return 4;
+  } else {
+    return 2;
+  }
 }
 
 /**
@@ -101,8 +122,14 @@ function getCoverBonus(behindObstacle, takingCover) {
  * @returns {number} the creature's remaining HP after taking damage
  */
 function getRemainingHp(maxHp, currentHp, damage) {
-  // TODO
-}
+  if (damage >= maxHp * 2) {
+    return -1; 
+  } else if (currentHp - damage <= 0) {
+    return 0;
+  } else {
+      return currentHp - damage;
+    }
+  }
 
 /**
  * All creatures can see in bright light.
@@ -113,7 +140,13 @@ function getRemainingHp(maxHp, currentHp, damage) {
  * @returns {boolean} whether the creature can see
  */
 function canSee(light, vision) {
-  // TODO
+  if (light === 'bright') {
+    return true; 
+  } else if (light === 'dim') {
+    return vision === 'low-light' || vision === 'dark'
+  } else {
+    return vision = 'dark'
+  }
 }
 
 /**
@@ -127,5 +160,11 @@ function canSee(light, vision) {
  * @returns {number} damage dealt by the strike
  */
 function getStrikeDamage(attack, ac, damage) {
-  // TODO
+  if (attack >= ac + 10) {
+    return damage * 2;
+  } else if (attack >= ac) {
+    return damage;
+  } else {
+    return 0;
+  } 
 }
